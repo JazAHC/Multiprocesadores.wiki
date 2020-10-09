@@ -8,4 +8,5 @@ OpenMP es uno de los programas para programación paralela más usados hoy en d�
 GCC proporciona soporte para OpenMP a partir de su versión 4.2.0. Entonces, si el sistema tiene un compilador GCC con una versión superior a 4.2.0, entonces debe tener las características de OpenMP configuradas con él.
 
 ## Uso
-texto
+### Librerias
+`#include <omp.h>`
