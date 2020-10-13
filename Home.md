@@ -13,6 +13,7 @@ text
 
 ### Librerias
 
+Para el uso de OpenMP se debe agregar la siguiente librería:
 `#include <omp.h>`
 
 https://www.openmp.org
