@@ -26,35 +26,59 @@ Para llamar funciones en OpenMP se debe incluir la siguiente librería:
 `#pragma omp parallel`
 Con _parallel_ nos indica que la parte de código que la comprende puede ser ejecutada por varios hilos. Se crea una tarea implícita para cada hilo perteneciente al equipo de hilos creado por el parallel.
 
-`#pragma omp sections`
- Cada sección se ejecuta por un thread
-`#pragma omp sections [cláusulas]
-{
-[#pragma omp section]
-bloque
-[#pragma omp section
-bloque
-...
-}`
 
+`#pragma omp sections`
+ Cada _sección_ se ejecuta por un thread
+
+```C
+#pragma omp sections
+{
+ #pragma omp section
+  //bloque sección 1
+ #pragma omp section
+  //bloque sección 2
+ ...
+}
+```
 `#pragma omp single`
-La clausula _single_ marca un bloque que solamente se
-ejecuta en un hilo.
+La clausula _single_ marca un bloque que solamente se ejecuta en un hilo.
+
+```C
+#pragma omp parallel
+{
+ #pragma omp single
+ {
+  //bloque single 
+ }
+}
+```
 
 `#pragma omp for`
+Define un equipo de hilos para manejar una o más fracciones de iteraciones de un ciclo delimitado por la directiva.
 
 
+```C
+#pragma omp parallel
+{
+ #pragma omp for
+  for ( i=0; i<n; ++i){
+   //
+ }
+}
+```
 
 ### Funciones
 
 Fijar el número de hilos.
-'#pragma omp parallel num_threads()'
 
-Obtener el número de hilos usado
-'int n = omp_get_num_threads();'
+`#pragma omp parallel num_threads()`
+
+Obtener el número de hilos usados.
+
+`int n = omp_get_num_threads();`
 
 
 
-https://www.openmp.org
-https://gcc.gnu.org/projects/gomp/
-https://computing.llnl.gov/tutorials/openMP/#Introduction
+<https://www.openmp.org>
+<https://gcc.gnu.org/projects/gomp/>
+<https://computing.llnl.gov/tutorials/openMP/>
