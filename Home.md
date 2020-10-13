@@ -16,7 +16,33 @@ text
 Para llamar funciones en OpenMP se debe incluir la siguiente librería:
 
 `#include <omp.h>`
+### Número de hilos
+Invocando a una función de biblioteca.
+```C
 
+#define NUM_THREADS 5
+
+int main(){
+  omp_set_num_threads(NUM_THREADS );
+  #pragma omp parallel
+  {
+     // región paralela
+  }
+  ...
+}
+```
+Utilizando directiva OpenMP.
+```C
+#define NUM_THREADS 5
+
+int main(){
+  #pragma omp parallel num_threads(NUM_THREADS )
+  {
+   // Región paralela
+  }
+  ...
+}
+```
 
 ### Directivas
 
@@ -26,13 +52,7 @@ Para llamar funciones en OpenMP se debe incluir la siguiente librería:
 `#pragma omp parallel`
 Con _parallel_ nos indica que la parte de código que la comprende puede ser ejecutada por varios hilos. Se crea una tarea implícita para cada hilo perteneciente al equipo de hilos creado por el parallel.
 
-```C
-omp_set_num_threads();
-#pragma omp parallel
-{
-  // región paralela
-}
-```
+
 
 `#pragma omp sections`
  Cada _sección_ se ejecuta por un thread
