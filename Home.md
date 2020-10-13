@@ -17,14 +17,26 @@ Para llamar funciones en OpenMP se debe incluir la siguiente librería:
 
 `#include <omp.h>`
 
+
 ### Directivas
 
 '#pragma omp nombre-directiva [cláusulas]'
 
+
 '#pragma omp parallel'
+Con _parallel_ nos indica que la parte de código que la comprende puede ser ejecutada por varios hilos. Se crea una tarea implícita para cada hilo perteneciente al equipo de hilos creado por el parallel.
+
 '#pragma omp sections'
+ Cada sección se ejecuta por un thread
+
+
 '#pragma omp single'
+La clausula _single_ marca un bloque que solamente se
+ejecuta en un hilo.
+
 '#pragma omp for'
+
+
 
 ### Funciones
 
