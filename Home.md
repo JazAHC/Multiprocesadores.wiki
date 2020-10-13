@@ -26,6 +26,13 @@ Para llamar funciones en OpenMP se debe incluir la siguiente librería:
 `#pragma omp parallel`
 Con _parallel_ nos indica que la parte de código que la comprende puede ser ejecutada por varios hilos. Se crea una tarea implícita para cada hilo perteneciente al equipo de hilos creado por el parallel.
 
+```C
+omp_set_num_threads();
+#pragma omp parallel
+{
+  // región paralela
+}
+```
 
 `#pragma omp sections`
  Cada _sección_ se ejecuta por un thread
@@ -54,7 +61,7 @@ La clausula _single_ marca un bloque que solamente se ejecuta en un hilo.
 ```
 
 `#pragma omp for`
-Define un equipo de hilos para manejar una o más fracciones de iteraciones de un ciclo delimitado por la directiva.
+_For_ define un equipo de hilos para manejar una o más fracciones de iteraciones de un ciclo delimitado por la directiva.
 
 
 ```C
@@ -62,7 +69,7 @@ Define un equipo de hilos para manejar una o más fracciones de iteraciones de u
 {
  #pragma omp for
   for ( i=0; i<n; ++i){
-   //
+   //loop
  }
 }
 ```
@@ -77,7 +84,8 @@ Obtener el número de hilos usados.
 
 `int n = omp_get_num_threads();`
 
-
+### Compilación
+En gcc es: `-fopenmp`
 
 <https://www.openmp.org>
 
