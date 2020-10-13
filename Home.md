@@ -80,5 +80,7 @@ Obtener el número de hilos usados.
 
 
 <https://www.openmp.org>
+
 <https://gcc.gnu.org/projects/gomp/>
+
 <https://computing.llnl.gov/tutorials/openMP/>
