@@ -39,10 +39,7 @@ double t1, t2, time;
 int m=200, n=200, q=200;
 double a[m*n], b[n*q], c[m*q];       
 ...
-//toma el tiempo del cronómetro (inicio)
-t1 = omp_get_wtime();
-
-//multiplicacion con metodo unrolled
+//multiplicación con método unrolled
 for(int j = 0; j < q; j+=2){
 	for(int i = 0; i < m; i++){
 		c[(i*q)+j] = 0;
@@ -57,10 +54,24 @@ for(int j = 0; j < q; j+=2){
 		}
 	}
 }
-
-//toma el tiempo del cronómetro (fin)
-t2 = omp_get_wtime();
-time = t2 - t1; //tiempo que tomo la ejecucion
 ```
 Total time = 0.060726
 ### Unrolled and Jammed
+```C
+double t1, t2, time;
+int m=200, n=200, q=200;
+double a[m*n], b[n*q], c[m*q];       
+...
+//multiplicación con método unrolled and jammed
+	for(int j = 0; j < q; j+=2){
+		for(int i = 0; i < m; i++){
+			c[(i*q)+j] = 0;
+			c[(i*q)+j+1] = 0;
+			for(int k = 0; k < n; k++){
+				c[(i*q)+j] += (a[(i*n)+k]*b[(k*q)+j]);
+				c[(i*q)+j+1] += (a[(i*n)+k]*b[(k*q)+j+1]);
+			}
+		}
+	}
+```
+Total time = 0.059476
