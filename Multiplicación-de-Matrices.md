@@ -6,7 +6,6 @@ memoria.
 
 ## Loop Unrolling 
 Loop Unrolling es una técnica que optimizar el tiempo de ejecución de un programa. Permite reducir el numero de iteraciones.
-
 En el caso de arreglos bidimensionales de datos, tenemos que considerar elsiguiente ejemplo:
 
 ### Natural
@@ -35,7 +34,7 @@ a[i][j+1] = b[i][j+1] + 1;
 ## Multiplicación de Matrices
 ### Unrolled
 ```C
-double t1, t2, time;
+...
 int m=200, n=200, q=200;
 double a[m*n], b[n*q], c[m*q];       
 ...
@@ -54,11 +53,12 @@ for(int j = 0; j < q; j+=2){
 		}
 	}
 }
+...
 ```
 Total time = 0.060726
 ### Unrolled and Jammed
 ```C
-double t1, t2, time;
+...
 int m=200, n=200, q=200;
 double a[m*n], b[n*q], c[m*q];       
 ...
@@ -73,5 +73,6 @@ double a[m*n], b[n*q], c[m*q];
 			}
 		}
 	}
+...
 ```
 Total time = 0.059476
