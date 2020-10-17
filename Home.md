@@ -1,3 +1,4 @@
+# OpenMp
 OpenMp es una API que se emplea para la programacion paralela de tal modo que permite añadir concurrencia a los programas escritos en C, C++ y Fortran. Está disponible en muchas arquitecturas, incluidas las plataformas de Unix y de Microsoft Windows.
 
 # Instalación
