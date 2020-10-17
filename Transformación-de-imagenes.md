@@ -1,5 +1,7 @@
+una imagen se puede traducir como una matriz de mxn, donde los datos representan los pixeles. A su vez cada pixel contiene la informacion de la intencidad de los colores RGB (_red, green_ and _blue_) es posible hacer la conversión de la imagen a color a una escala de grises mediante el uso de filtros. A continuación se muestran los resultados obtenidos.
+
 ## Original
-A continuación se presenta la imagen de prueba que se utilizó.
+La  siguiente imagen fue la que utilizó como  de prueba y su formato es `.bmp`.
 ![](https://raw.githubusercontent.com/JazAHC/Multiprocesadores/main/sample.bmp)
 
 ## Sin Malloc
@@ -20,7 +22,10 @@ while(!feof(image)){
 ```
 ![](https://raw.githubusercontent.com/JazAHC/Multiprocesadores/main/GrayImage.bmp)
 Time = 0.072155
+
 ## Malloc
+El método "malloc" se utiliza para asignar dinámicamente un único bloque grande de memoria con el tamaño especificado. Devuelve un puntero de tipo void que se puede convertir en un puntero de cualquier forma. Inicializa cada bloque con el valor de basura predeterminado.
+
 Malloc con paralelización
 ```C
 unsigned char *in, *out;
@@ -53,6 +58,7 @@ while(!feof(image)){
 ```
 ![](https://raw.githubusercontent.com/JazAHC/Multiprocesadores/main/malloc.bmp)
 Time = 0.014320
+
 ## Paralelización
 Solamente con Paralelización
 ```C
