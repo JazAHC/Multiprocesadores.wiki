@@ -102,14 +102,27 @@ _For_ define un equipo de hilos para manejar una o más fracciones de iteracione
 
 ### Funciones
 
-Fijar el número de hilos.
+`num_threads()` Fijar el número de hilos.
 
-`#pragma omp parallel num_threads()`
+```C
+#pragma omp parallel num_threads()
+```
 
-Obtener el número de hilos usados.
+`omp_get_num_threads();`Obtener el número de hilos usados.
+```C
+int n = omp_get_num_threads();
+```
+`omp_get_wtime()`Obtener el tiempo del cronómetro
+```C
+double  total, t1, t2;
 
-`int n = omp_get_num_threads();`
-
+int main(){
+   t1 = omp_get_wtime();
+     //bloque de codigo
+   t2 = omp_get_wtime();
+   total = t2 - t1;
+}
+```
 ### Compilación
 En gcc es: `-fopenmp`
 
