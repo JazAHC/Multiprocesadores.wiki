@@ -101,7 +101,17 @@ _For_ define un equipo de hilos para manejar una o más fracciones de iteracione
 ```
 
 ### Cláusulas
+Cada directiva puede seguir una o más cláusulas para especificar aún más la visibilidad, planificación o dependencias de los datos.
 
+#### Cláusulas de visibilidad de datos
+_shared_
+
+_private_
+#### Cláusulas de planificación 
+_ordered_
+
+_schedule_
+`#pragma omp for schedule(guided)`
 
 ### Funciones
 La API de OpenMP dispone de una serie de funciones para obtener información y configurar el entorno paralelo, a continuación se presentan algunas:
@@ -110,7 +120,7 @@ La API de OpenMP dispone de una serie de funciones para obtener información y c
 
 `omp_get_num_threads();`Obtiene el número de hilos usados.
  
-`omp_get_max_threads(void)` Obtiene la máxima cantidad posible de threads.
+`omp_get_max_threads()` Obtiene la máxima cantidad posible de threads.
 
 `omp_get_wtime()`Obtener el tiempo del cronómetro.
 ```C
