@@ -100,19 +100,19 @@ _For_ define un equipo de hilos para manejar una o más fracciones de iteracione
 }
 ```
 
+### Cláusulas
+
+
 ### Funciones
+La API de OpenMP dispone de una serie de funciones para obtener información y configurar el entorno paralelo, a continuación se presentan algunas:
 
-`num_threads()` Fijar el número de hilos.
+`omp_set_num_threads()` Fijar el número de hilos.
 
-```C
-#pragma omp parallel num_threads()
-```
+`omp_get_num_threads();`Obtiene el número de hilos usados.
+ 
+`omp_get_max_threads(void)` Obtiene la máxima cantidad posible de threads.
 
-`omp_get_num_threads();`Obtener el número de hilos usados.
-```C
-int n = omp_get_num_threads();
-```
-`omp_get_wtime()`Obtener el tiempo del cronómetro
+`omp_get_wtime()`Obtener el tiempo del cronómetro.
 ```C
 double  total, t1, t2;
 
