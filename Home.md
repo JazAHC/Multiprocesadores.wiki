@@ -1,23 +1,20 @@
 # OpenMp
-
 OpenMP es una API que se emplea para la programacion paralela de tal modo que permite añadir concurrencia a los programas escritos en C, C++ y Fortran. Está disponible en muchas arquitecturas, incluidas las plataformas de Unix y de Microsoft Windows.
-
-Está formado por un conjunto de directivas, funciones de librería y variables de entrorno, donde las directivas le permiten al programador comunicarse con el compilador y las funciones de librería son las que asignan o preguntan por los parámetros paralelos que se van a usar.
 
 ## Instalación
 Uno de los objetivos es proporcionar un estándar entre una variedad de arquitecturas/plataformas de memoria compartida. Por esta razón, 
 GCC proporciona soporte para OpenMP a partir de su versión 4.2.0. Entonces si el sistema tiene un compilador GCC con una versión superior a 4.2.0, debe tener las características de OpenMP ya configuradas con él.
 
 ## Uso
-text 
+OpenMP está formado por un conjunto de directivas, funciones de librería y variables de entrorno. A continuación se muestra el uso básico de está API.
 
 ### Librerias
-
 Para llamar funciones en OpenMP se debe incluir la siguiente librería:
-
+ 
 `#include <omp.h>`
+
 ### Número de hilos
-Invocando a una función de biblioteca.
+Es necesario establecer número de threads a utilizar en las  paralelizacion(es) del programa. Se puede invocar el numero de threads utilizando una función de biblioteca.
 ```C
 
 #define NUM_THREADS 5
@@ -31,41 +28,51 @@ int main(){
   ...
 }
 ```
-Utilizando directiva OpenMP.
+O también se puede hacer mediante una directiva OpenMP.
 ```C
 #define NUM_THREADS 5
 
 int main(){
   #pragma omp parallel num_threads(NUM_THREADS )
   {
-   // Región paralela
+   // región paralela
   }
   ...
 }
 ```
 
 ### Directivas
-
+La sintaxis básica en una directiva de OpenMP para C/C++ es:
 `#pragma omp nombre-directiva [cláusulas]`
 
+A continuación se presentan algunas de las directivas básicas.
 
 `#pragma omp parallel`
 Con _parallel_ nos indica que la parte de código que la comprende puede ser ejecutada por varios hilos. Se crea una tarea implícita para cada hilo perteneciente al equipo de hilos creado por el parallel.
 
-
+```C
+#pragma omp parallel
+{
+  //bloque 
+}
+```
 
 `#pragma omp sections`
- Cada _sección_ se ejecuta por un thread
+ Cada _sección_ se ejecuta por un unico thread.
 
 ```C
-#pragma omp sections
+#pragma omp parallel
 {
- #pragma omp section
-  //bloque sección 1
- #pragma omp section
-  //bloque sección 2
- ...
+ #pragma omp sections
+ {
+  #pragma omp section
+   //bloque sección 1
+  #pragma omp section
+   //bloque sección 2
+  ...
+ }
 }
+
 ```
 `#pragma omp single`
 La clausula _single_ marca un bloque que solamente se ejecuta en un hilo.
@@ -82,7 +89,6 @@ La clausula _single_ marca un bloque que solamente se ejecuta en un hilo.
 
 `#pragma omp for`
 _For_ define un equipo de hilos para manejar una o más fracciones de iteraciones de un ciclo delimitado por la directiva.
-
 
 ```C
 #pragma omp parallel
