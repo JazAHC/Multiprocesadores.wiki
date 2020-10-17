@@ -1,19 +1,19 @@
-# OpenMp
+# **OpenMp**
 OpenMP es una API que se emplea para la programacion paralela de tal modo que permite añadir concurrencia a los programas escritos en C, C++ y Fortran. Está disponible en muchas arquitecturas, incluidas las plataformas de Unix y de Microsoft Windows.
 
-## Instalación
+# Instalación
 Uno de los objetivos es proporcionar un estándar entre una variedad de arquitecturas/plataformas de memoria compartida. Por esta razón, 
 GCC proporciona soporte para OpenMP a partir de su versión 4.2.0. Entonces si el sistema tiene un compilador GCC con una versión superior a 4.2.0, debe tener las características de OpenMP ya configuradas con él.
 
-## Uso
+# Uso
 OpenMP está formado por un conjunto de directivas, funciones de librería y variables de entrorno. A continuación se muestra el uso básico de está API.
 
-### Librerias
+## Librerias
 Para llamar funciones en OpenMP se debe incluir la siguiente librería:
  
 `#include <omp.h>`
 
-### Número de hilos
+## Número de hilos
 Es necesario establecer número de threads a utilizar en las  paralelizacion(es) del programa. Se puede invocar el numero de threads utilizando una función de biblioteca.
 ```C
 
@@ -41,7 +41,7 @@ int main(){
 }
 ```
 
-### Directivas
+## Directivas
 La sintaxis básica en una directiva de OpenMP para C/C++ es:
 `#pragma omp nombre-directiva [cláusulas]`
 
@@ -100,20 +100,20 @@ _For_ define un equipo de hilos para manejar una o más fracciones de iteracione
 }
 ```
 
-### Cláusulas
+## Cláusulas
 Cada directiva puede seguir una o más cláusulas para especificar aún más la visibilidad, planificación o dependencias de los datos.
 
-#### Cláusulas de visibilidad de datos
+### Cláusulas de visibilidad de datos
 _shared_
 
 _private_
-#### Cláusulas de planificación 
+### Cláusulas de planificación 
 _ordered_
 
 _schedule_
 `#pragma omp for schedule(guided)`
 
-### Funciones
+## Funciones
 La API de OpenMP dispone de una serie de funciones para obtener información y configurar el entorno paralelo, a continuación se presentan algunas:
 
 `omp_set_num_threads()` Fijar el número de hilos.
@@ -133,9 +133,10 @@ int main(){
    total = t2 - t1;
 }
 ```
-### Compilación
+## Compilación
 En gcc es: `-fopenmp`
 
+## Referencias
 <https://www.openmp.org>
 
 <https://gcc.gnu.org/projects/gomp/>
