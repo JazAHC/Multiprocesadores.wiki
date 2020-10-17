@@ -3,6 +3,7 @@ A continuación se presenta la imagen de prueba que se utilizó.
 ![](https://raw.githubusercontent.com/JazAHC/Multiprocesadores/main/sample.bmp)
 
 ## Sin Malloc
+Conversión de la imagen sin el uso Malloc ni paralelización
 ```C
 while(!feof(image)){
    b = fgetc(image);
@@ -18,7 +19,9 @@ while(!feof(image)){
 }
 ```
 ![](https://raw.githubusercontent.com/JazAHC/Multiprocesadores/main/GrayImage.bmp)
+Time = 0.072155
 ## Malloc
+Malloc con paralelización
 ```C
 unsigned char *in, *out;
     in = (unsigned char*)malloc(PIXELS*3*sizeof(unsigned char));
@@ -51,6 +54,7 @@ while(!feof(image)){
 ![](https://raw.githubusercontent.com/JazAHC/Multiprocesadores/main/malloc.bmp)
 Time = 0.014320
 ## Paralelización
+Solamente con Paralelización
 ```C
 #pragma omp parallel
     {
@@ -70,3 +74,5 @@ Time = 0.014320
     }
 ```
 ![](https://raw.githubusercontent.com/JazAHC/Multiprocesadores/main/Parallel.bmp)
+Time = 0.395589
+
