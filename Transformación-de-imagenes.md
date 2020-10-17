@@ -49,6 +49,7 @@ while(!feof(image)){
 }
 ```
 ![](https://raw.githubusercontent.com/JazAHC/Multiprocesadores/main/malloc.bmp)
+Time = 0.014320
 ## Paralelización
 ```C
 #pragma omp parallel
